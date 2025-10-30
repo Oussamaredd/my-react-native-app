@@ -1,8 +1,27 @@
 import { registerRootComponent } from 'expo';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Search from './app/Search';
+import Details from './app/Details';
 
-import App from './App';
+const Stack = createNativeStackNavigator();
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
-registerRootComponent(App);
+function MainNavigator() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Search"
+        screenOptions={{ headerShown: false }} // hide all headers globally
+      >
+        <Stack.Screen name="Search" component={Search} />
+        <Stack.Screen name="Details" component={Details} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+export default MainNavigator;
+
+// Register the root component
+registerRootComponent(MainNavigator);
