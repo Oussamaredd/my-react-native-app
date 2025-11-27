@@ -1,68 +1,56 @@
-
-/*
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View, Button, Text } from 'react-native';
-import Compteur from './app/compteur';
-import { ThemeProvider, ThemeContext } from './app/themeContext';
-*/
-import React, { useState, useContext } from 'react';
+// App.tsx
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Search from './app/Search';
-import Settings from './app/Settings';
+import Ionicons from '@expo/vector-icons/Ionicons';
+
+import { FilmProvider } from './app/context/FilmContext';
+import Search from './app/screens/Search';
+import Details from './app/screens/Details';
+import Settings from './app/screens/Settings';
+import { ThemeProvider } from './app/context/themeContext';
 
 const Tab = createBottomTabNavigator();
 
-export default function App() {
-  return (
-    <>
-    <Tab.Navigator screenOptions={{ headerShown: false }}>
-      <Tab.Screen name="Home" component={Search} />
-      <Tab.Screen name="Settings" component={Settings} />
-    </Tab.Navigator>
-  <Search /> </>
-  );
-}
+// Helper function to get the appropriate icon for each tab
+const getTabBarIcon =
+  (routeName: string) =>
+  ({ color, size }: { color: string; size: number }) => {
+    let iconName: string;
 
+    if (routeName === 'Search') {
+      iconName = 'home-outline';
+    } else if (routeName === 'Details') {
+      iconName = 'list-outline';
+    } else if (routeName === 'Settings') {
+      iconName = 'settings-outline';
+    } else {
+      iconName = 'help-outline';
+    }
 
-/*
-function Content() {
-  const { theme, isDarkMode, setIsDarkMode } = useContext(ThemeContext);
-  const [test, setTest] = useState(0);
-
-  return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-
-      <Compteur name="Toto" newValue={test} setValue={setTest} textStyle={{ color: theme.textColor }} />
-
-    <View style={styles.bottomButton}>
-      <Button
-        title={isDarkMode ? 'lightTheme' : 'darkTheme'}
-        onPress={() => setIsDarkMode(!isDarkMode)} 
-      />
-    </View>
-
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+    return <Ionicons name={iconName as any} size={size} color={color} />;
+  };
 
 export default function App() {
   return (
     <ThemeProvider>
-      <Content />
+      <FilmProvider>
+        <NavigationContainer>
+          <Tab.Navigator
+            screenOptions={({ route }) => ({
+              headerShown: false,
+              tabBarIcon: getTabBarIcon(route.name),
+            })}
+          >
+            <Tab.Screen name="Search" component={Search} />
+            <Tab.Screen
+              name="Details"
+              component={Details as any}
+            />
+            <Tab.Screen name="Settings" component={Settings} />
+          </Tab.Navigator>
+        </NavigationContainer>
+      </FilmProvider>
     </ThemeProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    marginVertical: 20,
-  },
-  bottomButton: {
-    flexGrow: 1,
-    justifyContent: 'flex-end',
-  },
-});
-*/
